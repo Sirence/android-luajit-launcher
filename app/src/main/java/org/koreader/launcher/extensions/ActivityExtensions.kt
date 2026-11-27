@@ -1,5 +1,7 @@
 package org.koreader.launcher.extensions
 
+import org.koreader.launcher.MainApp
+
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.SearchManager
@@ -194,10 +196,11 @@ fun Activity.openWifi() {
 
 /* Direct Wi-Fi radio control.
  * WifiManager.setWifiEnabled() works for regular apps up to Android 9 (API 28).
- * Since Android 10 it is a no-op for apps targeting API >= 29, so we report that
- * we can't toggle and callers fall back to opening the system settings. */
+ * Since Android 10 it is a no-op for apps targeting API >= 29, so in that case we
+ * report that we can't toggle and callers fall back to opening the system settings.
+ * Builds targeting API 28 keep the toggle on newer Android versions too. */
 fun Activity.canToggleWifiRadio(): Boolean =
-    Build.VERSION.SDK_INT < Build.VERSION_CODES.Q && wifiManager() != null
+    !MainApp.isAtLeastApi(Build.VERSION_CODES.Q) && wifiManager() != null
 
 fun Activity.isWifiRadioOn(): Boolean = try {
     wifiManager()?.isWifiEnabled ?: false
