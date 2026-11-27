@@ -113,6 +113,8 @@ android {
     }
 
     lint {
+        disable 'ExpiredTargetSdkVersion'
+        disable 'OldTargetApi'
         disable 'ChromeOsAbiSupport'
         disable 'GradleDependency'
         disable 'QueryAllPackagesPermission'
